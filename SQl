@@ -1,0 +1,124 @@
+CREATE TABLE clientes (
+id_cliente INT PRIMARY KEY,
+nome VARCHAR(50),
+cidade VARCHAR(50),
+data_cadastro DATE );
+
+
+INSERT INTO clientes (id_cliente,
+nome, cidade, data_cadastro) VALUES
+(1, 'Maria Silva', 'São Paulo', '2023-01-10'), (2,
+'João Pereira', 'Rio de Janeiro', '2023-02-15'), (3,
+'Ana Costa', 'Curitiba', '2023-03-20'), (4, 'Lucas
+Souza', 'Salvador', '2023-04-05');
+
+
+
+CREATE TABLE produtos (
+id_produto INT PRIMARY KEY,
+nome_produto VARCHAR(50),
+preco DECIMAL(10, 2),
+estoque INT );
+
+
+INSERT INTO produtos (id_produto, nome_produto,
+preco, estoque)
+VALUES (1, 'Notebook', 3500.00, 10), (2,
+'Smartphone', 2000.00, 20), (3, 'Tablet', 1500.00, 15), (4,
+'Monitor', 800.00, 30);
+
+CREATE TABLE pedidos
+( id_pedido INT PRIMARY KEY,
+id_cliente INT,
+id_produto INT,
+quantidade INT,
+data_pedido DATE );
+
+
+INSERT INTO pedidos (id_pedido, id_cliente,
+id_produto, quantidade, data_pedido) VALUES
+(1, 1, 1, 1, '2023-06-01'), (2, 2, 2, 2,
+'2023-06-05'), (3, 3, 3, 1, '2023-06-10'), (4, 4, 4,
+3, '2023-06-15');
+
+
+CREATE TABLE fornecedores (
+id_fornecedor INT PRIMARY KEY,
+nome_fornecedor VARCHAR(50),
+cidade VARCHAR(50),
+data_contrato DATE );
+
+
+INSERT INTO fornecedores
+(id_fornecedor, nome_fornecedor,
+cidade, data_contrato) VALUES (1, 'Tech Supplies', 'São
+Paulo', '2022-12-01'), (2, 'Mobile Parts', 'Rio de Janeiro',
+'2023-01-15'), (3, 'Computer Gear', 'Curitiba',
+'2023-02-20'), (4, 'Office Equipment', 'Salvador',
+'2023-03-10');
+
+SELECT * FROM clientes
+WHERE cidade = 'São Paulo';
+
+SELECT * FROM produtos
+WHERE preco > 2000;
+
+SELECT * FROM pedidos
+WHERE data_pedido > '2023-06-05';
+
+SELECT * FROM fornecedores
+WHERE data_contrato < '2023-01-01';
+
+UPDATE produtos
+SET preco = 2500
+WHERE nome_produto = 'Smartphone';
+
+SELECT * FROM produtos
+WHERE nome_produto = 'Smartphone';
+
+UPDATE produtos
+SET estoque = 40
+WHERE nome_produto = 'Monitor';
+
+SELECT * FROM produtos
+WHERE nome_produto = 'Monitor';
+
+UPDATE clientes
+SET nome = 'Maria oliveira'
+WHERE id_cliente = 1;
+
+SELECT * FROM clientes
+WHERE id_cliente = 1 ;
+
+UPDATE fornecedores
+set data_contrato = '2023-02-25'
+WHERE nome_fornecedor = 'Computer Gear';
+
+SELECT * FROM fornecedores
+WHERE nome_fornecedor = 'Computer Gear';
+
+SELECT * FROM clientes
+ORDER BY   data_cadastro DESC;
+
+SELECT * FROM produtos
+ORDER BY preco ASC;
+
+SELECT * FROM pedidos
+ORDER BY quantidade DESC;
+
+SELECT * FROM fornecedores
+ORDER BY cidade ASC;
+
+UPDATE produtos
+SET preco = 3000
+WHERE nome_produto = 'Tablet';
+
+SELECT * FROM produtos
+ORDER BY preco ASC;
+
+UPDATE produtos
+SET estoque = estoque + 10
+WHERE estoque < 20;
+
+SELECT * FROM produtos
+ORDER BY estoque DESC;
